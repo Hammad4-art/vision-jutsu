@@ -456,7 +456,6 @@ export function applySettings(s) {
   if ('handsOn' in s) state.handsOn = !!s.handsOn;
   if ('soundOn' in s) sound.setEnabled(!!s.soundOn);
   if ('volume' in s) sound.setVolume(Number(s.volume));
-  if ('shing' in s) sound.setShing(Number(s.shing));
 }
 export function status() {
   return {

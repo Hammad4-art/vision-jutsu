@@ -23,7 +23,7 @@ async function init() {
   // the desktop app's sounds and pictures, for the page to use
   const get = async (f) => { try { const r = await fetch(base + 'assets/' + f); return r.ok ? r : null; } catch { return null; } };
   const sounds = {}, images = {};
-  const clipFiles = { poof: 'vanish.mp3', teleport: 'teleport.mp3', shing1: 'shing-1.mp3', shing2: 'shing-2.mp3', shing3: 'shing-3.mp3', shing4: 'shing-4.mp3' };
+  const clipFiles = { poof: 'vanish.mp3', teleport: 'teleport.mp3', shing2: 'shing-2.mp3' };
   await Promise.all([
     ...Object.entries(clipFiles).map(async ([k, f]) => { const r = await get(f); if (r) sounds[k] = await r.arrayBuffer(); }),
     ...Object.entries({ crowSheet: 'itachi_crow_sheet.png', log: 'substitution_log.png' }).map(async ([k, f]) => {

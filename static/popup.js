@@ -1,6 +1,6 @@
 // Vision Jutsu popup: pick a jutsu, vanish, capture the room, settings. Talks only to this tab.
 const $ = (s) => document.querySelector(s);
-const DEFAULTS = { enabled: true, takeover: false, meetingSound: false, effect: 'karasu', handsOn: true, soundOn: true, volume: 0.8, shing: 2 };
+const DEFAULTS = { takeover: false, meetingSound: false, effect: 'karasu', handsOn: true, soundOn: true, volume: 0.8 };
 const EFFECTS = [
   { id: 'karasu', name: 'Karasu Bunshin', icon: '🪶', tint: '#e0263a' },
   { id: 'kawarimi', name: 'Kawarimi', icon: '🪵', tint: '#d9d4cc' },
@@ -11,8 +11,10 @@ const EFFECTS = [
 ];
 const MEETING = /^https:\/\/(meet\.google\.com|teams\.microsoft\.com|teams\.live\.com|teams\.cloud\.microsoft|([a-z0-9-]+\.)?zoom\.(us|com))\//i;
 const DEV = /^http:\/\/(localhost|127\.0\.0\.1)[:/]/i;
-const isMac = /Mac/i.test(navigator.platform);
-if (!isMac) document.querySelectorAll('kbd').forEach((k) => { k.textContent = k.textContent.replace('⌥⇧', 'Alt+Shift+'); });
+// show the shortcuts as this computer writes them (⌥⇧V on a Mac, Alt+Shift+V on Windows), or as the user changed them
+chrome.commands.getAll((list) => {
+  for (const c of list) { const k = document.querySelector(`kbd[data-cmd="${c.name}"]`); if (k) k.textContent = c.shortcut || ''; }
+});
 
 let tab = null, frameId = null, settings = { ...DEFAULTS }, status = { active: false };
 
@@ -39,9 +41,8 @@ function save(patch) {
   paintSettings();
 }
 function paintSettings() {
-  for (const k of ['enabled', 'handsOn', 'soundOn', 'meetingSound', 'takeover']) $('#' + k).checked = !!settings[k];
+  for (const k of ['handsOn', 'soundOn', 'meetingSound', 'takeover']) $('#' + k).checked = !!settings[k];
   $('#volume').value = settings.volume;
-  document.querySelectorAll('#shing button').forEach((b) => b.classList.toggle('on', Number(b.dataset.n) === Number(settings.shing)));
   paintEffect(settings.effect);
 }
 
@@ -67,7 +68,7 @@ function paintStatus() {
   v.classList.toggle('gone', gone);
   $('#vanishLbl').textContent = gone ? 'Reappear' : 'Vanish';
   $('#live').classList.toggle('gone', gone);
-  $('#liveTxt').textContent = gone ? 'Vanished' : 'Live';
+  $('#liveTxt').textContent = gone ? 'Vanished' : 'Active';
   $('#h1').classList.toggle('on', status.handsSeen >= 1);
   $('#h2').classList.toggle('on', status.handsSeen >= 2);
   $('#handsRow').classList.toggle('hit', !!status.gesture);
@@ -98,9 +99,8 @@ function cmd(c, extra = {}) {
 build();
 $('#vanish').addEventListener('click', () => cmd('vanish'));
 $('#capture').addEventListener('click', () => cmd('capture'));
-for (const k of ['enabled', 'handsOn', 'soundOn', 'meetingSound', 'takeover']) $('#' + k).addEventListener('change', (e) => save({ [k]: e.target.checked }));
+for (const k of ['handsOn', 'soundOn', 'meetingSound', 'takeover']) $('#' + k).addEventListener('change', (e) => save({ [k]: e.target.checked }));
 $('#volume').addEventListener('input', (e) => save({ volume: Number(e.target.value) }));
-document.querySelectorAll('#shing button').forEach((b) => b.addEventListener('click', () => save({ shing: Number(b.dataset.n) })));
 
 chrome.storage.local.get(DEFAULTS, (s) => { settings = s; paintSettings(); });
 // (#tabId=… lets the test harness open this page in a tab and point it at another tab)
@@ -109,3 +109,5 @@ chrome.tabs.query(forced ? {} : { active: true, currentWindow: true }, (tabs) =>
   tab = (forced ? tabs.find((t) => t.id === forced) : tabs[0]) || null;
   poll(); setInterval(poll, 250);
 });
+// the info badges sit inside the toggle labels: clicking one shows its tip, it doesn't flip the switch
+document.querySelectorAll('.info').forEach((i) => i.addEventListener('click', (e) => e.preventDefault()));

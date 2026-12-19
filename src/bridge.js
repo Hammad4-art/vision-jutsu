@@ -1,7 +1,7 @@
 // Extension side of the meeting page (isolated from the page's own scripts). It tells the page hook
 // where the engine frame lives, passes settings and commands in, status and notices out, and draws
 // the small countdown / notice pill at the top of the meeting.
-const DEFAULTS = { enabled: true, takeover: false, meetingSound: false, effect: 'karasu', handsOn: true, soundOn: true, volume: 0.8, shing: 2 };
+const DEFAULTS = { takeover: false, meetingSound: false, effect: 'karasu', handsOn: true, soundOn: true, volume: 0.8 };
 const TOP = window === window.top;
 document.documentElement.setAttribute('data-vision-jutsu-engine', chrome.runtime.getURL('engine.html'));
 

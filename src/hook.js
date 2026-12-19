@@ -21,7 +21,7 @@ document.addEventListener('vision-jutsu:to-page', (e) => {
   try { m = JSON.parse(e.detail); } catch { return; }
   if (m.type === 'settings') {
     const wasOn = settings.enabled;
-    settings = { ...settings, ...m.settings };
+    settings = { ...settings, ...m.settings, enabled: true };
     if (core) core.applySettings(m.settings);
     if (wasOn !== settings.enabled) navigator.mediaDevices?.dispatchEvent(new Event('devicechange'));
   } else if (m.type === 'cmd' && core && pipe.real) core.command(m);

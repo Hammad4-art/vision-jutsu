@@ -12,7 +12,7 @@
       <h1>Vision Jutsu</h1>
       <p id="where">Checking this tab…</p>
     </div>
-    <span id="live" class="live" hidden><i></i><b id="liveTxt">Live</b></span>
+    <span id="live" class="live" hidden><i></i><b id="liveTxt">Active</b></span>
   </header>
 
   <ol id="guide" class="card guide" hidden>
@@ -22,7 +22,7 @@
   </ol>
 
   <section id="controls" class="stack">
-    <button id="vanish" class="vanish" disabled><span id="vanishLbl">Vanish</span><kbd>⌥⇧V</kbd></button>
+    <button id="vanish" class="vanish" disabled><span id="vanishLbl">Vanish</span><kbd data-cmd="vanish"></kbd></button>
     <div class="hands" id="handsRow">
       <span class="hand" id="h1">✋</span><span class="hand" id="h2">✋</span>
       <span id="handTxt">Show your hands</span>
@@ -39,17 +39,15 @@
       <h2>Empty room</h2>
       <p id="roomTxt">Not captured</p>
     </div>
-    <button id="capture" class="ghost" disabled><span id="captureLbl">Capture</span><kbd>⌥⇧C</kbd></button>
+    <button id="capture" class="ghost" disabled><span id="captureLbl">Capture</span><kbd data-cmd="capture"></kbd></button>
   </section>
 
   <details>
     <summary>Settings</summary>
-    <label class="tog"><span>Camera in meetings</span><input type="checkbox" id="enabled"></label>
-    <label class="tog"><span>Hand signs</span><input type="checkbox" id="handsOn"></label>
+    <label class="tog"><span>Hand signs <span class="info" tabindex="0">i<span class="tip">Palms together to vanish or reappear. Two fingers on your forehead for Instant Transmission. Turn off to use only the button and shortcut.</span></span></span><input type="checkbox" id="handsOn"></label>
     <label class="tog"><span>Sounds</span><input type="range" id="volume" min="0" max="1" step="0.05"><input type="checkbox" id="soundOn"></label>
-    <div class="tog"><span>Shing</span><span class="seg" id="shing"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button></span></div>
-    <label class="tog" title="Mixes the sounds into your microphone. Turn on before joining."><span>Teammates hear sounds <em>beta</em></span><input type="checkbox" id="meetingSound"></label>
-    <label class="tog" title="For meeting pages that don’t let you pick a camera."><span>Replace every camera</span><input type="checkbox" id="takeover"></label>
+    <label class="tog"><span>Teammates hear sounds <em>beta</em><span class="info" tabindex="0">i<span class="tip">Mixes the jutsu sounds into your microphone so the call hears them. Turn on before joining.</span></span></span><input type="checkbox" id="meetingSound"></label>
+    <label class="tog"><span>Replace every camera <span class="info" tabindex="0">i<span class="tip">For meeting pages that don’t let you pick a camera: Vision Jutsu is used whatever camera is chosen.</span></span></span><input type="checkbox" id="takeover"></label>
   </details>
 
   <footer>Runs only on this computer</footer>

@@ -28,9 +28,9 @@ Works in **Google Chrome** and **Microsoft Edge**.
 Shortcuts: **Alt+Shift+V** (⌥⇧V on Mac) vanish / reappear, **Alt+Shift+C** capture the empty room.
 Change them at `chrome://extensions/shortcuts`.
 
-Settings in the popup: hand signs on/off, sounds and volume, which "shing" take, **Teammates hear the sounds (beta)**
+Settings in the popup: hand signs on/off, sounds and volume, **Teammates hear sounds (beta)**
 (mixes the jutsu sounds into your microphone; turn it on before joining; muting yourself mutes them too), and
-**Use it for every camera** for meeting pages that don't let you choose a camera.
+**Replace every camera** for meeting pages that don't let you choose a camera. Hover the ⓘ next to a setting for details.
 
 ## Privacy
 
