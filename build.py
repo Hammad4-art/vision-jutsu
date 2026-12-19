@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent
 SRC, STATIC = ROOT / 'src', ROOT / 'static'
 DEV = '--dev' in sys.argv
 OUT = ROOT / ('dist-dev' if DEV else 'dist')
-VERSION = '1.3.0'
+VERSION = '1.4.0'
 
 MATCHES = [
     'https://meet.google.com/*',

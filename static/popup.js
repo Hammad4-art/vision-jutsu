@@ -2,7 +2,7 @@
 const $ = (s) => document.querySelector(s);
 const DEFAULTS = { takeover: false, meetingSound: false, effect: 'karasu', handsOn: true, soundOn: true, volume: 0.8 };
 const EFFECTS = [
-  { id: 'karasu', name: 'Karasu Bunshin', icon: 'crow-icon.png', tint: '#e0263a' },
+  { id: 'karasu', name: 'Murder of Crows', icon: 'crow-icon.png', tint: '#e0263a' },
   { id: 'kawarimi', name: 'Substitution', icon: '🪵', tint: '#d9d4cc' },
   { id: 'shunshin', name: 'Shunshin', icon: '🍃', tint: '#6fcf4a' },
   { id: 'hiraishin', name: 'Flying Raijin', icon: '⚡', tint: '#ffcc33' },

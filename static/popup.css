@@ -57,7 +57,7 @@ header { display: flex; align-items: center; gap: 16px; }
 .j:hover { background: var(--card2); }
 .j .ico { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; flex: none; font-size: 16px;
   background: color-mix(in srgb, var(--t) 20%, transparent); }
-.j .ico img { width: 28px; height: 28px; }
+.j .ico img { width: 28px; height: 28px; filter: drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 0 4px rgba(255,255,255,.12)); }
 .j.on { border-color: var(--t); background: color-mix(in srgb, var(--t) 10%, var(--card)); }
 
 .room { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
