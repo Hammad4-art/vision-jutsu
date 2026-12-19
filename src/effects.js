@@ -505,7 +505,7 @@ function drawLog(ctx, log, a, y, rot, opacity, scale = 1) {
   ctx.drawImage(log, -w / 2, -h / 2, w, h);
   ctx.restore();
 }
-// Cel-shaded anime smoke (port of _smoke_layer, plus an ink outline and two-tone shading)
+// Cel-shaded anime smoke with an ink outline and two-tone shading
 function smoke(ctx, a, age, fg, seed) {
   const DUR = 1.45;
   if (age >= DUR) return;

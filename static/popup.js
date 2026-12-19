@@ -2,10 +2,10 @@
 const $ = (s) => document.querySelector(s);
 const DEFAULTS = { takeover: false, meetingSound: false, effect: 'karasu', handsOn: true, soundOn: true, volume: 0.8 };
 const EFFECTS = [
-  { id: 'karasu', name: 'Karasu Bunshin', icon: '🪶', tint: '#e0263a' },
-  { id: 'kawarimi', name: 'Kawarimi', icon: '🪵', tint: '#d9d4cc' },
+  { id: 'karasu', name: 'Karasu Bunshin', icon: 'crow-icon.png', tint: '#e0263a' },
+  { id: 'kawarimi', name: 'Substitution', icon: '🪵', tint: '#d9d4cc' },
   { id: 'shunshin', name: 'Shunshin', icon: '🍃', tint: '#6fcf4a' },
-  { id: 'hiraishin', name: 'Hiraishin', icon: '⚡', tint: '#ffcc33' },
+  { id: 'hiraishin', name: 'Flying Raijin', icon: '⚡', tint: '#ffcc33' },
   { id: 'kamui', name: 'Kamui', icon: '🌀', tint: '#9a7bff' },
   { id: 'goku', name: 'Instant Transmission', icon: '☝️', tint: '#ff8a1f' },
 ];
@@ -28,7 +28,8 @@ function build() {
   for (const e of EFFECTS) {
     const b = document.createElement('button');
     b.className = 'j'; b.dataset.id = e.id; b.style.setProperty('--t', e.tint);
-    const ico = document.createElement('span'); ico.className = 'ico'; ico.textContent = e.icon;
+    const ico = document.createElement('span'); ico.className = 'ico';
+    if (e.icon.endsWith('.png')) { const im = new Image(); im.src = e.icon; im.alt = ''; ico.append(im); } else ico.textContent = e.icon;
     const n = document.createElement('span'); n.textContent = e.name;
     b.append(ico, n);
     b.addEventListener('click', () => { save({ effect: e.id }); cmd('pick', { effect: e.id }); });

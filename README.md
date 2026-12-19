@@ -56,6 +56,5 @@ MediaPipe, models, art and sounds).
 ## Credits
 
 - Inspired by [adamosmanski/vision](https://github.com/adamosmanski/vision).
-- The crow, substitution and teleport effects are ports of the techniques in [Nicovic17/vanish_webcam](https://github.com/Nicovic17/vanish_webcam); its vanish and teleport sounds are used with the author's permission.
 - Hand and body tracking: [MediaPipe](https://github.com/google-ai-edge/mediapipe) (Apache-2.0, `static/vendor/mediapipe/LICENSE`), bundled so nothing is downloaded at runtime.
-- Crow and log art: made for this project. See `static/NOTICE.txt`.
+- Crow and log art: made for this project; sounds used with permission. See `static/NOTICE.txt`.
