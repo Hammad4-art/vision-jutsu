@@ -6,7 +6,7 @@ Works in **Google Chrome** and **Microsoft Edge**.
 
 ## Install (each person, once)
 
-1. Download **Vision-Jutsu-extension.zip** from the [latest release](../../releases/latest) and unzip it. You get a folder called **Vision-Jutsu-extension** with `manifest.json` inside. Keep it somewhere permanent (e.g. Documents): the browser loads the extension from that folder.
+1. Download **Vision-Jutsu-extension.zip** from the [latest release](https://github.com/Hammad4-art/vision-jutsu/releases/latest) and unzip it. You get a folder called **Vision-Jutsu-extension** with `manifest.json` inside. Keep it somewhere permanent (e.g. Documents): the browser loads the extension from that folder.
 2. Open the extensions page: `chrome://extensions` in Chrome, `edge://extensions` in Edge.
 3. Turn on **Developer mode** (top right in Chrome, left sidebar in Edge).
 4. Click **Load unpacked** and choose the **Vision-Jutsu-extension** folder.
