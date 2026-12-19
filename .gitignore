@@ -1,0 +1,7 @@
+# build output: the zip goes on the Releases page
+dist/
+dist-dev/
+.build/
+Vision-Jutsu-extension/
+*.zip
+.DS_Store

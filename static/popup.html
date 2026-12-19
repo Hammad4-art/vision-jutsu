@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vision Jutsu</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="logo">忍</div>
+    <div class="head">
+      <h1>Vision Jutsu</h1>
+      <p id="where">Checking this tab…</p>
+    </div>
+    <span id="live" class="live" hidden><i></i><b id="liveTxt">LIVE</b></span>
+  </header>
+
+  <section id="guide" class="card guide" hidden>
+    <h2 id="guideTitle">How to use it</h2>
+    <ol>
+      <li>Open <b>Google Meet</b>, <b>Teams</b> or <b>Zoom</b> in this browser.</li>
+      <li>In the meeting’s camera settings, choose <b>Vision Jutsu Camera</b>.</li>
+      <li>Hold your hands apart, then press your palms together to vanish. Two fingers on your forehead = Instant Transmission.</li>
+    </ol>
+  </section>
+
+  <section id="controls">
+    <button id="vanish" class="vanish" disabled><span id="vanishLbl">Vanish</span><kbd>⌥⇧V</kbd></button>
+    <div class="hands" id="handsRow">
+      <span class="hand" id="h1">✋</span><span class="hand" id="h2">✋</span>
+      <span id="handTxt">Show your hands</span>
+    </div>
+  </section>
+
+  <h3>Jutsu</h3>
+  <div id="jutsu" class="grid"></div>
+  <p id="desc" class="desc"></p>
+
+  <section class="card room">
+    <div class="row">
+      <div>
+        <h2>Empty room</h2>
+        <p id="roomTxt">Capture it once so you vanish into a clean room.</p>
+      </div>
+      <button id="capture" class="ghost" disabled>📸 Capture <kbd>⌥⇧C</kbd></button>
+    </div>
+  </section>
+
+  <details>
+    <summary>Settings</summary>
+    <label class="tog"><input type="checkbox" id="enabled"><span>Show “Vision Jutsu Camera” in meetings</span></label>
+    <label class="tog"><input type="checkbox" id="handsOn"><span>Hand signs</span></label>
+    <label class="tog"><input type="checkbox" id="soundOn"><span>Sounds</span><input type="range" id="volume" min="0" max="1" step="0.05"></label>
+    <div class="tog shing"><span>Shing take</span><span class="seg" id="shing"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button></span></div>
+    <label class="tog"><input type="checkbox" id="meetingSound"><span>Teammates hear the sounds <em>beta</em><small>Mixes them into your microphone. Turn on before joining.</small></span></label>
+    <label class="tog"><input type="checkbox" id="takeover"><span>Use it for every camera on meeting sites<small>For apps that don’t let you pick a camera.</small></span></label>
+  </details>
+
+  <footer>Runs entirely on this computer. Your video only goes to the meeting you’re in.</footer>
+  <script src="popup.js"></script>
+</body>
+</html>
